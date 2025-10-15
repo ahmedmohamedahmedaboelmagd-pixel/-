@@ -1,0 +1,144 @@
+[
+    {
+        "id": "68eec56ec1650",
+        "name": "جهاز حامي",
+        "category": "electronics",
+        "description": "kjlk",
+        "price": 11,
+        "quantity": 8,
+        "image": "..\/images\/electronics\/image-1.png",
+        "date_added": "2025-10-14 23:49:34"
+    },
+    {
+        "id": "68eec6c3e2b76",
+        "name": "اير بودز",
+        "category": "electronics",
+        "description": "اا",
+        "price": 7,
+        "quantity": 8,
+        "image": "سبسي",
+        "date_added": "2025-10-14 23:55:15"
+    },
+    {
+        "id": "68eece8780824",
+        "name": "• Smart Watch A56 Plus",
+        "category": "electronics",
+        "description": "• *مميزات المنتج*\r\n• شاشة ملونة وواضحة: شوف كل حاجة على شاشتها الكبيرة والواضحة، من الإشعارات للمكالمات، وكأنك بتبص على موبايل صغير على معصمك.\r\n• متابعة صحية شاملة: تعرف على صحتك أكتر من أي وقت سابق، بتقيس نبضات قلبك، ضغط دمك، وحتى مستوى الأكسجين في دمك.\r\n• مقاومة الماء: متخافش عليها من الميه خالص، سواء كنت بتستحم أو بتعمل رياضة، هي معاك في كل مكان.\r\n• بطارية تدوم طويلًا: شحنها مرة واحدة وكفاية لعدة أيام، متقلقش من إن البطارية هتخلص في نص اليوم.\r\n• تصميم أنيق وخفيف: شكلها حلو أوي وهتليق على أي لبس، وكمان خفيفة على معصمك عشان متحسش بوجودها.\r\n• *تفاصيل سريعة*\r\n• البطارية : 200 مل أمبير .\r\n• تعمل علي أجهزة : الأيفون و الأندرويد .\r\n• مقاومة للماء .\r\n•  \r\n•",
+        "price": 800,
+        "quantity": 9,
+        "image": "img\/products\/image-1.jpg",
+        "secondary_images": [
+            "img\/products\/image-2.jpg",
+            "img\/products\/image-3.jpg"
+        ],
+        "video_url": "https:\/\/www.youtube.com\/watch?v=LIosDR4m-i8",
+        "rating": 4
+    },
+    {
+        "id": "68eed5151a6db",
+        "name": "كرفته",
+        "category": "fashion",
+        "description": "اهع",
+        "price": 12,
+        "quantity": 2,
+        "image": "..\/images\/electronics\/lo.png",
+        "secondary_images": [
+            "img\/products\/image-2.jpg",
+            "img\/products\/image-3.jpg"
+        ],
+        "video_url": "https:\/\/www.youtube.com\/watch?v=LIosDR4m-i8",
+        "rating": 4
+    },
+    {
+        "id": "68eed86b49ecc",
+        "name": "تشيرت",
+        "category": "clothing",
+        "description": "7غ7",
+        "price": 9,
+        "quantity": 1,
+        "image": "..\/images\/electronics\/lo.png",
+        "secondary_images": [],
+        "video_urls": [],
+        "rating": 4,
+        "date_added": "2025-10-15 01:10:35"
+    },
+    {
+        "id": "68eed89871c9b",
+        "name": "حلة",
+        "category": "home_appliances",
+        "description": "لغل",
+        "price": 4,
+        "quantity": 1,
+        "image": "..\/images\/electronics\/lo.png",
+        "secondary_images": [],
+        "video_urls": [],
+        "rating": 4,
+        "date_added": "2025-10-15 01:11:20"
+    },
+    {
+        "id": "68eed9119d60a",
+        "name": "مرهم",
+        "category": "health_beauty",
+        "description": "6غا",
+        "price": 1,
+        "quantity": 0,
+        "image": "..\/images\/electronics\/lo.png",
+        "secondary_images": [],
+        "video_urls": [],
+        "rating": 4,
+        "date_added": "2025-10-15 01:13:21"
+    },
+    {
+        "id": "68eed9f33297e",
+        "name": "مرهم",
+        "category": "health_beauty",
+        "description": "غل6",
+        "price": 1,
+        "quantity": 1,
+        "image": "img\/products\/image-1.jpg",
+        "secondary_images": [
+            "img\/products\/image-2.jpg",
+            "img\/products\/image-3.jpg",
+            "img\/products\/image-4.jpg",
+            "img\/products\/image-5.jpg",
+            "img\/products\/image-6.jpg",
+            "img\/products\/image-7.jpg",
+            "img\/products\/image-8.jpg"
+        ],
+        "video_urls": [],
+        "rating": 4,
+        "date_added": "2025-10-15 01:17:07"
+    },
+    {
+        "id": "68eefaa329ca8",
+        "name": "كشاف هوك LED للطوارئ متعدد الاستخدامات",
+        "category": "electronics",
+        "description": "YG",
+        "price": 10,
+        "quantity": 28,
+        "image": "img\/products\/image-1.jpg",
+        "secondary_images": [
+            "img\/products\/image-2.jpg",
+            "img\/products\/image-3.jpg"
+        ],
+        "video_url": "",
+        "rating": 4,
+        "date_added": "2025-10-15 03:36:35"
+    },
+    {
+        "id": "68eff5835fd71",
+        "name": "تتت",
+        "category": "electronics",
+        "description": "تت",
+        "price": 201,
+        "quantity": 12,
+        "image": "https:\/\/media.taager.com\/abbfbca1-0f4a-4708-9907-c0819a2e8ef8.png",
+        "secondary_images": [
+            "https:\/\/media.taager.com\/e801c4ec-ea85-432f-93f7-015e817abbf6.JPG",
+            "img\/products\/image-3.jpg"
+        ],
+        "video_url": "https:\/\/media.taager.com\/905b9399-c7f2-4f51-ba16-6d4e7d1e6329.mp4",
+        "rating": 4,
+        "date_added": "2025-10-15 21:26:59"
+    }
+]

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة المفضلة</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تنسيقات مخصصة لصفحة المفضلة */
+        .wishlist-section {
+            padding: 100px 5% 50px;
+            direction: rtl;
+        }
+        .wishlist-section .middle-text h2 {
+            text-align: center;
+            font-size: var(--h2-font);
+            margin-bottom: 20px;
+        }
+        .wishlist-products-grid {
+             /* استخدام نفس تنسيق شبكة المنتجات من الـ style.css */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        /* تعديل صغير على تنسيق البطاقة لتناسب ملفاتك */
+        .wishlist-products-grid .box {
+            position: relative;
+            background: var(--bg-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            padding: 20px;
+            text-align: center;
+            transition: all .4s ease;
+        }
+        .wishlist-products-grid .box:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+        .empty-wishlist-message {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--other-color);
+            padding: 50px 0;
+            display: none; /* يتم التحكم بها بواسطة JS */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo"><img src="img/logo/2.png"></a>
+    <ul class="nevbar">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="new_arrivals.php">وصل حديثاً</a></li> 
+        <li><a href="offers.php">العروض والخصومات</a></li> 
+        <li><a href="most_requested.php">الأكثر طلباً</a></li> 
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">خدماتنا</a></li>
+        <li><a href="#">معرض الأعمال</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">المدونة</a></li>
+    </ul>
+    <div class="icons">
+        <a href="#"><i class="ri-search-line"></i></a>
+        <a href="#"><i class="ri-user-line"></i></a>
+        <a href="cart.html"><i class="ri-shopping-bag-3-line"></i></a>
+        <a href="wishlist.html" class="active"><i class="ri-heart-line"></i></a>
+        <a href="#"><i class="ri-menu-line" id="menu-line"></i></a>
+    </div>
+</header>
+
+<section class="wishlist-section">
+    <div class="middle-text">
+        <h2>قائمة <span>المفضلة</span></h2>
+    </div>
+
+    <div class="empty-wishlist-message" id="emptyWishlistMessage">
+        قائمة المفضلة فارغة حالياً. اضغط على أيقونة القلب في أي منتج لإضافته!
+    </div>
+
+    <div class="wishlist-products-grid product-content" id="wishlistItems">
+        </div> 
+</section>
+
+<section class="contact">
+    <div class="main-contact">
+        <div class="contact-content">
+            <h5>ابقى على تواصل</h5>
+            <ul>
+                <li><a href="#">اترك ملاحظة</a></li>
+                <li><a href="#">الدليل</a></li>
+                <li><a href="#">المساعدة</a></li>
+                <li><a href="#">دارك مود</a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>المصادر</h5>
+            <ul>
+                <li><a href="#">الدعم</a></li>
+                <li><a href="#">افضل تصاميم</a></li>
+                <li><a href="#">المطوريين</a></li>
+                <li><a href="#">تعلم التصميم</a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>اكتشف</h5>
+            <ul>
+                <li><a href="#">الخصوصية </a></li>
+                <li><a href="#">تصميم الاعدادات</a></li>
+                <li><a href="#">الاسعار</a></li>
+                <li><a href="#">الشروط والأحكام </a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>التواصل</h5>
+            <ul>
+                <li><a href="#">القرارات </a></li>
+                <li><a href="#">البريد الإلكتروني</a></li>
+                <li><a href="#">الموقع</a></li>
+                <li><a href="#">وسائل التواصل </a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copy-right">
+        <p>&copy; 2025 جميع الحقوق محفوظة. تصميم وتطوير <a href="#">اسم المتجر</a></p>
+    </div>
+</section>
+
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+<script src="script.js"></script>
+<script src="wishlist.js"></script> </body>
+</html>

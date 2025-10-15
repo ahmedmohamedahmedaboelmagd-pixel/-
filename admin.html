@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - إضافة منتج</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات الخاصة بصفحة الأدمن */
+        body {
+            background-color: #f1f5f9; /* خلفية خفيفة */
+            direction: rtl;
+        }
+        .admin-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--bg-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+        }
+        .admin-container h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: var(--h2-font);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--other-color);
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1; /* لون إطار خفيف */
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #c93030; /* لون أغمق عند التمرير */
+        }
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        .message.success {
+            background-color: #d1fae5; /* أخضر فاتح */
+            color: #065f46; /* أخضر داكن */
+            border: 1px solid #a7f3d0;
+        }
+        .message.error {
+            background-color: #fee2e2; /* أحمر فاتح */
+            color: #991b1b; /* أحمر داكن */
+            border: 1px solid #fecaca;
+        }
+        .media-group {
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            background-color: #f8fafc;
+        }
+        .media-group h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--main-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h1>إضافة منتج جديد</h1>
+
+    <form id="productForm" action="save_product.php" method="POST">
+        
+        <div class="form-group">
+            <label for="name">اسم المنتج:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">الفئة:</label>
+            <select id="category" name="category" required>
+                <option value="">اختر الفئة</option>
+                <option value="electronics">إلكترونيات</option>
+                <option value="health_beauty">صحة وجمال</option>
+                <option value="home_appliances">أجهزة منزلية</option>
+                <option value="clothing">ملابس</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">الوصف:</label>
+            <textarea id="description" name="description" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="price">السعر ($):</label>
+            <input type="number" id="price" name="price" step="0.01" min="0.01" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="quantity">الكمية المتوفرة:</label>
+            <input type="number" id="quantity" name="quantity" min="0" required>
+        </div>
+
+        <div class="media-group">
+            <h2>الصور والفيديوهات (بحد أقصى 8 صور و 2 فيديو)</h2>
+            
+            <div class="form-group">
+                <label for="image">الصورة الأساسية (الرئيسية) - مطلوبة:</label>
+                <input type="text" id="image" name="image" placeholder="مثال: images/electronics/main_item.jpg" required>
+            </div>
+            
+            <?php 
+            // هذا الكود هو جزء من HTML، وليس PHP ليعمل على المتصفح، لكن نستخدم حلقة بسيطة لعرض الحقول
+            // ملاحظة: بما أن admin.html هو ملف HTML، لا يمكن استخدام PHP لطباعة الحلقة. 
+            // سنقوم بكتابة الحقول السبعة يدوياً أو استخدام JavaScript. سنقوم بكتابتها يدوياً لضمان التوافق:
+            ?>
+            <div class="form-group">
+                <label for="secondary_image_1">مسار الصورة الثانوية 1:</label>
+                <input type="text" id="secondary_image_1" name="secondary_image_1" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_2">مسار الصورة الثانوية 2:</label>
+                <input type="text" id="secondary_image_2" name="secondary_image_2" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_3">مسار الصورة الثانوية 3:</label>
+                <input type="text" id="secondary_image_3" name="secondary_image_3" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_4">مسار الصورة الثانوية 4:</label>
+                <input type="text" id="secondary_image_4" name="secondary_image_4" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_5">مسار الصورة الثانوية 5:</label>
+                <input type="text" id="secondary_image_5" name="secondary_image_5" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_6">مسار الصورة الثانوية 6:</label>
+                <input type="text" id="secondary_image_6" name="secondary_image_6" placeholder="مسار الصورة (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="secondary_image_7">مسار الصورة الثانوية 7:</label>
+                <input type="text" id="secondary_image_7" name="secondary_image_7" placeholder="مسار الصورة (اختياري)">
+            </div>
+            
+            <div class="form-group">
+                <label for="video_url_1">رابط فيديو (YouTube Embed URL) 1:</label>
+                <input type="url" id="video_url_1" name="video_url_1" placeholder="مثال: https://www.youtube.com/embed/XXXXXX (اختياري)">
+            </div>
+            <div class="form-group">
+                <label for="video_url_2">رابط فيديو (YouTube Embed URL) 2:</label>
+                <input type="url" id="video_url_2" name="video_url_2" placeholder="مثال: https://www.youtube.com/embed/YYYYYY (اختياري)">
+            </div>
+        </div>
+        
+        <button type="submit" class="submit-btn">إضافة المنتج</button>
+    </form>
+    
+    <div id="message" class="message"></div>
+
+</div>
+
+<script>
+document.getElementById('productForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const messageDiv = document.getElementById('message');
+    
+    // إزالة أي رسائل سابقة
+    messageDiv.textContent = '';
+    messageDiv.style.display = 'none';
+
+    fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form)
+    })
+    .then(response => {
+        // التحقق من حالة الاستجابة (Success/Error)
+        if (!response.ok) {
+            return response.text().then(text => { throw new Error(text) });
+        }
+        return response.text();
+    })
+    .then(data => {
+        messageDiv.textContent = data;
+        
+        if (data.includes('تم حفظ المنتج بنجاح')) {
+            messageDiv.className = 'message success';
+            form.reset(); // تفريغ الحقول بعد النجاح
+        } else {
+            // هذا الجزء نادرًا ما يتم الوصول إليه إذا كانت response.ok صحيحة، ولكن للأمان
+            messageDiv.className = 'message error';
+        }
+        messageDiv.style.display = 'block';
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        messageDiv.textContent = 'حدث خطأ: ' + error.message;
+        messageDiv.className = 'message error';
+        messageDiv.style.display = 'block';
+    });
+});
+</script>
+
+</body>
+</html>

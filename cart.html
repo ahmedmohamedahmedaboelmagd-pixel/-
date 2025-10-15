@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عربة التسوق</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تنسيقات خاصة بصفحة العربة */
+        .cart-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--bg-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            direction: rtl;
+        }
+        .cart-container h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            font-size: var(--h2-font);
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .cart-table th {
+            background-color: #f8fafc;
+            color: var(--other-color);
+            font-weight: 600;
+        }
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .product-info img {
+            width: 80px; /* حجم الصورة المصغرة */
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .quantity-control button {
+            background-color: #f1f5f9;
+            color: var(--text-color);
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .quantity-control button:hover {
+            background-color: #e2e8f0;
+        }
+        .quantity-control span {
+            padding: 0 10px;
+            font-weight: 600;
+        }
+        .remove-btn {
+            color: var(--main-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .remove-btn:hover {
+            color: #991b1b;
+        }
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .summary-box {
+            width: 350px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #f8fafc;
+        }
+        .summary-box h3 {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        .summary-box p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .summary-box p span {
+            font-weight: 700;
+        }
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+        .checkout-btn:hover {
+            background-color: #c93030;
+        }
+        .empty-cart-message {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--other-color);
+            padding: 50px 0;
+            display: none; /* يتم التحكم بها بواسطة JS */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo"><img src="img/logo/2.png"></a>
+    <ul class="nevbar">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="new_arrivals.php">وصل حديثاً</a></li> 
+        <li><a href="offers.php">العروض والخصومات</a></li> 
+        <li><a href="most_requested.php">الأكثر طلباً</a></li> 
+        <li><a href="#">سياسة الاسدبدال والاسترجاع</a></li>
+    </ul>
+    <div class="icons">
+        <a href="#"><i class="ri-search-line"></i></a>
+        <a href="#"><i class="ri-user-line"></i></a>
+        <a href="cart.html" class="active"><i class="ri-shopping-bag-3-line"></i></a> 
+        <a href="#"><i class="ri-heart-line"></i></a>
+        <a href="#"><i class="ri-menu-line" id="menu-line"></i></a>
+    </div>
+</header>
+
+<div class="cart-container">
+    <h1>عربة التسوق</h1>
+
+    <div class="empty-cart-message" id="emptyCartMessage">
+        عربة التسوق فارغة حالياً!
+    </div>
+
+    <div id="cartContent" style="display: none;">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>المجموع الفرعي</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="cartItems">
+                </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <div>
+                </div>
+            <div class="summary-box">
+                <h3>ملخص العربة</h3>
+                <p>الإجمالي الفرعي: <span id="subTotal">$0.00</span></p>
+                <p>الشحن (افتراضي): <span>$10.00</span></p>
+                <p style="font-size: 1.4rem; border-top: 1px solid #cbd5e1; padding-top: 15px;">
+                    المجموع الكلي: <span id="grandTotal" style="color: var(--main-color);"></span>
+                </p>
+                <a href="checkout.php" class="checkout-btn">إتمام الطلب</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="contact">
+    <div class="main-contact">
+        <div class="contact-content">
+            <h5>ابقى على تواصل</h5>
+            <ul>
+                <li><a href="#">اترك ملاحظة</a></li>
+                <li><a href="#">الدليل</a></li>
+                <li><a href="#">المساعدة</a></li>
+                <li><a href="#">دارك مود</a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>المصادر</h5>
+            <ul>
+                <li><a href="#">الدعم</a></li>
+                <li><a href="#">افضل تصاميم</a></li>
+                <li><a href="#">المطوريين</a></li>
+                <li><a href="#">تعلم التصميم</a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>اكتشف</h5>
+            <ul>
+                <li><a href="#">الخصوصية </a></li>
+                <li><a href="#">تصميم الاعدادات</a></li>
+                <li><a href="#">الاسعار</a></li>
+                <li><a href="#">الشروط والأحكام </a></li>
+            </ul>
+        </div>
+        <div class="contact-content">
+            <h5>التواصل</h5>
+            <ul>
+                <li><a href="#">القرارات </a></li>
+                <li><a href="#">البريد الإلكتروني</a></li>
+                <li><a href="#">الموقع</a></li>
+                <li><a href="#">وسائل التواصل </a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copy-right">
+        <p>&copy; 2025 جميع الحقوق محفوظة. تصميم وتطوير <a href="#">اسم المتجر</a></p>
+    </div>
+</section>
+
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+<script src="script.js"></script> 
+<script src="cart.js"></script> 
+
+</body>
+</html>

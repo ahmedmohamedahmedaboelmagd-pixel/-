@@ -1,0 +1,89 @@
+[
+    {
+        "id": "ORD-3EF243",
+        "customer_name": "sakly_1",
+        "phone": "01004239928",
+        "email": "ffrf3@ddd",
+        "shipping_address": {
+            "address": "pop123456789Mo",
+            "city": "Hsbvsjsugsjksh",
+            "country": "مصر"
+        },
+        "payment_method": "cash_on_delivery",
+        "items": [
+            {
+                "product_name": "مثال لمنتج تم طلبه",
+                "quantity": 1,
+                "price": 1000,
+                "total": 1000
+            }
+        ],
+        "total": 1050,
+        "status": "جديد",
+        "is_new": true,
+        "date_placed": "2025-10-15 03:37:55"
+    },
+    {
+        "order_id": "ORD-20251015035543403",
+        "date": "2025-10-15 03:55:43",
+        "customer_name": "sakly_1",
+        "phone": "01004239928",
+        "email": "ffrf3@ddd",
+        "address": "pop123456789Mo",
+        "city": "Hsbvsjsugsjksh",
+        "payment_method": "cash_on_delivery",
+        "total_amount": 10,
+        "products": [
+            {
+                "id": "68eefaa329ca8",
+                "name": "كشاف هوك LED للطوارئ متعدد الاستخدامات",
+                "price": 10,
+                "quantity": 1,
+                "total": 10
+            }
+        ],
+        "status": "قيد المراجعة"
+    },
+    {
+        "order_id": "ORD-20251015040119228",
+        "date": "2025-10-15 04:01:19",
+        "customer_name": "حوده",
+        "phone": "01234567891",
+        "email": "sss@gmail.com",
+        "address": "U7H67",
+        "city": "U6J6",
+        "payment_method": "cash_on_delivery",
+        "total_amount": 800,
+        "products": [
+            {
+                "id": "68eece8780824",
+                "name": "• Smart Watch A56 Plus",
+                "price": 800,
+                "quantity": 1,
+                "total": 800
+            }
+        ],
+        "status": "قيد المراجعة"
+    },
+    {
+        "order_id": "ORD-20251015040440257",
+        "date": "2025-10-15 04:04:40",
+        "customer_name": "sakly_1",
+        "phone": "01284021219",
+        "email": "ffrf3@ddd",
+        "address": "pop123456789Mo",
+        "city": "Hsbvsjsugsjksh",
+        "payment_method": "cash_on_delivery",
+        "total_amount": 10,
+        "products": [
+            {
+                "id": "68eefaa329ca8",
+                "name": "كشاف هوك LED للطوارئ متعدد الاستخدامات",
+                "price": 10,
+                "quantity": 1,
+                "total": 10
+            }
+        ],
+        "status": "قيد المراجعة"
+    }
+]

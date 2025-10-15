@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - إضافة عرض</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات الخاصة بصفحة الأدمن (يمكن دمجها في style.css) */
+        body {
+            background-color: #f1f5f9;
+            direction: rtl;
+        }
+        .admin-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--bg-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+        }
+        .admin-container h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: var(--h2-font);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--other-color);
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #c93030;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        .message.success {
+            background-color: #d1fae5; 
+            color: #065f46; 
+            border: 1px solid #a7f3d0;
+        }
+        .message.error {
+            background-color: #fee2e2;
+            color: #991b1b; 
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h1>إضافة عرض جديد</h1>
+
+    <form id="offerForm" action="save_offer.php" method="POST">
+        
+        <div class="form-group">
+            <label for="offer_title">عنوان العرض:</label>
+            <input type="text" id="offer_title" name="offer_title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="product_id">معرف المنتج (ID) المرتبط بالعرض:</label>
+            <input type="text" id="product_id" name="product_id" placeholder="يجب أن يكون ID لمنتج موجود في products.json" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="discount_percent">نسبة الخصم (٪):</label>
+            <input type="number" id="discount_percent" name="discount_percent" min="1" max="100" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="end_date">تاريخ انتهاء العرض:</label>
+            <input type="date" id="end_date" name="end_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="offer_image">صورة العرض الترويجية (مسار URL):</label>
+            <input type="text" id="offer_image" name="offer_image" placeholder="مثال: images/offers/summer_sale.jpg">
+        </div>
+        
+        <button type="submit" class="submit-btn">إضافة العرض</button>
+    </form>
+    
+    <div id="message" class="message"></div>
+
+</div>
+
+<script>
+document.getElementById('offerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const messageDiv = document.getElementById('message');
+    
+    messageDiv.textContent = '';
+    messageDiv.style.display = 'none';
+
+    fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form)
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.text().then(text => { throw new Error(text) });
+        }
+        return response.text();
+    })
+    .then(data => {
+        messageDiv.textContent = data;
+        
+        if (data.includes('تم حفظ العرض بنجاح')) {
+            messageDiv.className = 'message success';
+            form.reset(); 
+        } else {
+            messageDiv.className = 'message error';
+        }
+        messageDiv.style.display = 'block';
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        messageDiv.textContent = 'حدث خطأ: ' + error.message;
+        messageDiv.className = 'message error';
+        messageDiv.style.display = 'block';
+    });
+});
+</script>
+
+</body>
+</html>
